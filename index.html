@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Relay x Bhanu Kumar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+  --bg:    #0b0b0d;
+  --bg2:   #111114;
+  --bg3:   #17171b;
+  --bg4:   #1e1e23;
+  --bg5:   #252529;
+  --bdr:   rgba(255,255,255,0.07);
+  --bmd:   rgba(255,255,255,0.12);
+  --blg:   rgba(255,255,255,0.2);
+  --t1:    #eeecea;
+  --t2:    #9b9896;
+  --t3:    #56534c;
+  --relay: #1a56ff;
+  --rdim:  rgba(26,86,255,0.1);
+  --rglow: rgba(26,86,255,0.22);
+  --rt:    #6b8fff;
+  --grn:   #2dbd6e;
+  --gdim:  rgba(45,189,110,0.09);
+  --gt:    #3dd47c;
+  --red:   #e05050;
+  --rddim: rgba(224,80,80,0.09);
+  --rdt:   #f07070;
+  --amb:   #f0a500;
+  --adim:  rgba(240,165,0,0.09);
+  --at:    #f5bc3c;
+}
+
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--t1);
+  font-family:'DM Sans',sans-serif;font-size:16px;
+  line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+
+/* NAV */
+.nav{
+  position:sticky;top:0;z-index:200;
+  background:rgba(11,11,13,0.92);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--bdr);padding:0 5vw;
+}
+.nav-i{
+  max-width:1120px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+  height:58px;gap:16px;
+}
+.nav-logo{
+  font-family:'DM Mono',monospace;font-size:13px;
+  color:var(--t1);letter-spacing:0.03em;white-space:nowrap;
+}
+.nav-logo .x{color:var(--t3);margin:0 7px;}
+.nav-links{display:flex;gap:4px;flex-wrap:wrap;}
+.np{
+  font-size:12px;font-weight:500;padding:6px 14px;
+  border-radius:100px;border:1px solid var(--bdr);
+  color:var(--t2);background:transparent;
+  text-decoration:none;transition:all 0.15s;white-space:nowrap;
+}
+.np:hover{border-color:var(--bmd);color:var(--t1);}
+.np.cta{background:var(--relay);border-color:var(--relay);color:#fff;}
+.np.cta:hover{opacity:0.85;}
+@media(max-width:600px){.nav-links{display:none;}}
+
+/* COVER */
+.cover{
+  padding:100px 5vw 80px;max-width:1120px;margin:0 auto;
+  position:relative;overflow:hidden;
+  border-bottom:1px solid var(--bdr);
+}
+.cover::after{
+  content:'';position:absolute;top:-140px;right:-100px;
+  width:560px;height:560px;
+  background:radial-gradient(circle,var(--rglow) 0%,transparent 65%);
+  pointer-events:none;
+}
+.c-label{
+  font-family:'DM Mono',monospace;font-size:11px;
+  letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--t3);margin-bottom:32px;display:block;
+}
+.c-title{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(44px,8vw,92px);
+  font-weight:800;line-height:0.93;letter-spacing:-0.035em;
+  color:var(--t1);margin-bottom:28px;position:relative;z-index:1;
+}
+.c-title .ghost{
+  color:transparent;
+  -webkit-text-stroke:1.5px rgba(255,255,255,0.15);
+}
+.c-title .blue{color:var(--relay);}
+.c-sub{
+  font-size:clamp(15px,1.8vw,19px);color:var(--t2);
+  line-height:1.75;max-width:580px;margin-bottom:40px;
+  font-weight:300;position:relative;z-index:1;
+}
+.c-sub strong{color:var(--t1);font-weight:500;}
+.c-tag{
+  display:inline-block;background:var(--relay);color:#fff;
+  font-family:'Syne',sans-serif;font-weight:700;
+  font-size:clamp(13px,1.8vw,17px);letter-spacing:0.06em;
+  padding:11px 24px;border-radius:6px;margin-bottom:60px;
+  position:relative;z-index:1;
+}
+.c-footer{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  padding-top:28px;border-top:1px solid var(--bdr);
+  flex-wrap:wrap;gap:20px;
+}
+.c-info{font-size:14px;color:var(--t2);line-height:1.85;}
+.c-info strong{display:block;font-size:15px;color:var(--t1);font-weight:500;margin-bottom:2px;}
+.c-toc{display:flex;flex-direction:column;align-items:flex-end;gap:0;}
+.toc-link{
+  font-size:12px;color:var(--t3);line-height:2.1;
+  padding-right:14px;border-right:2px solid var(--relay);
+  text-decoration:none;transition:color 0.15s;
+  font-family:'DM Mono',monospace;letter-spacing:0.04em;
+}
+.toc-link:hover{color:var(--t2);}
+
+/* LAYOUT */
+.wrap{max-width:1120px;margin:0 auto;padding:0 5vw;}
+section{padding:80px 0;border-bottom:1px solid var(--bdr);}
+
+/* SECTION HEADER */
+.sec-ey{display:flex;align-items:center;gap:12px;margin-bottom:36px;}
+.sec-num{
+  font-size:11px;font-weight:500;letter-spacing:0.1em;
+  color:var(--rt);background:var(--rdim);
+  border:1px solid rgba(26,86,255,0.2);
+  padding:3px 12px;border-radius:100px;white-space:nowrap;
+}
+.sec-nm{
+  font-size:11px;font-weight:500;letter-spacing:0.14em;
+  text-transform:uppercase;color:var(--t3);
+}
+
+/* AUDIT */
+.ashell{background:var(--bg2);border:1px solid var(--bdr);border-radius:20px;overflow:hidden;}
+.ahdr{
+  padding:24px 30px 20px;border-bottom:1px solid var(--bdr);
+  background:var(--bg3);
+  display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:14px;
+}
+.ahdr h3{
+  font-family:'Syne',sans-serif;font-size:19px;font-weight:700;
+  letter-spacing:-0.02em;color:var(--t1);margin-bottom:4px;
+}
+.ahdr p{font-size:13px;color:var(--t3);font-family:'DM Mono',monospace;}
+.tabrow{
+  display:flex;gap:3px;background:var(--bg4);
+  border:1px solid var(--bdr);border-radius:8px;padding:3px;
+}
+.tbtn{
+  font-family:'DM Mono',monospace;font-size:11px;
+  padding:6px 13px;border:none;background:transparent;
+  color:var(--t2);cursor:pointer;border-radius:6px;
+  transition:all 0.18s;letter-spacing:0.04em;white-space:nowrap;
+}
+.tbtn.on{
+  background:var(--bg2);color:var(--rt);
+  border:1px solid rgba(26,86,255,0.2);
+  box-shadow:0 1px 4px rgba(0,0,0,0.3);
+}
+.abody{padding:28px 30px;}
+.apanel{display:none;}
+.apanel.on{display:block;}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;}
+@media(max-width:580px){.cgrid{grid-template-columns:1fr;}}
+.mbox{border-radius:12px;padding:20px 22px;}
+.mbox.before{background:var(--rddim);border:1px solid rgba(224,80,80,0.15);}
+.mbox.after{background:var(--rdim);border:1px solid rgba(26,86,255,0.15);}
+.mbox-lbl{
+  font-family:'DM Mono',monospace;font-size:10px;
+  letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px;
+}
+.mbox.before .mbox-lbl{color:var(--rdt);}
+.mbox.after  .mbox-lbl{color:var(--rt);}
+.mbox p{font-size:14px;line-height:1.72;color:var(--t2);font-weight:300;}
+.mbox p strong{color:var(--t1);font-weight:500;}
+.mbox p em{font-style:italic;color:var(--t1);}
+.insight{
+  background:var(--bg3);border-left:3px solid var(--relay);
+  border-radius:0 12px 12px 0;padding:14px 18px;
+  font-size:14px;color:var(--t2);line-height:1.72;font-weight:300;
+}
+.insight strong{color:var(--t1);font-weight:500;}
+
+/* GTM BRIEF */
+.gshell{background:var(--bg2);border:1px solid var(--bdr);border-radius:20px;overflow:hidden;}
+.ghdr{
+  padding:28px 30px 24px;background:var(--bg3);border-bottom:1px solid var(--bdr);
+  display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:14px;
+}
+.ghdr h3{
+  font-family:'Syne',sans-serif;font-size:19px;font-weight:700;
+  letter-spacing:-0.02em;color:var(--t1);margin-bottom:4px;
+}
+.ghdr p{font-size:13px;color:var(--t3);font-family:'DM Mono',monospace;}
+.fbadge{
+  font-family:'DM Mono',monospace;font-size:10px;
+  color:var(--gt);border:1px solid rgba(45,189,110,0.22);
+  background:var(--gdim);border-radius:4px;
+  padding:5px 12px;white-space:nowrap;letter-spacing:0.08em;text-transform:uppercase;
+}
+.gbody{display:grid;grid-template-columns:1fr 1fr;}
+@media(max-width:680px){.gbody{grid-template-columns:1fr;}}
+.gcell{
+  padding:24px 28px;border-right:1px solid var(--bdr);border-bottom:1px solid var(--bdr);
+}
+.gcell:nth-child(even){border-right:none;}
+.gcell.full{grid-column:1/-1;border-right:none;}
+.gcell h4{
+  font-family:'DM Mono',monospace;font-size:10px;
+  color:var(--rt);letter-spacing:0.12em;text-transform:uppercase;
+  margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--bdr);
+}
+.gcell p{font-size:14px;color:var(--t2);line-height:1.75;margin-bottom:8px;font-weight:300;}
+.gcell p:last-child{margin-bottom:0;}
+.gcell p strong{color:var(--t1);font-weight:500;}
+.gcell p em{font-style:italic;}
+.tl{display:flex;flex-direction:column;margin-top:14px;}
+.tlrow{
+  display:grid;grid-template-columns:88px 1fr;
+  gap:16px;padding:14px 0;border-bottom:1px solid var(--bdr);align-items:flex-start;
+}
+.tlrow:last-child{border-bottom:none;}
+.tlwk{
+  font-family:'DM Mono',monospace;font-size:10px;
+  color:var(--rt);text-transform:uppercase;letter-spacing:0.08em;padding-top:3px;
+}
+.tltxt{font-size:14px;color:var(--t2);line-height:1.68;font-weight:300;}
+.tltxt strong{color:var(--t1);font-weight:500;}
+.krow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px;}
+@media(max-width:480px){.krow{grid-template-columns:1fr 1fr;}}
+.kpi{background:var(--bg3);border:1px solid var(--bdr);border-radius:12px;padding:14px 16px;}
+.kpi-l{
+  font-family:'DM Mono',monospace;font-size:10px;color:var(--t3);
+  text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px;
+}
+.kpi-v{
+  font-family:'Syne',sans-serif;font-size:20px;font-weight:700;
+  color:var(--relay);line-height:1;margin-bottom:5px;
+}
+.kpi-d{font-size:12px;color:var(--t3);line-height:1.5;}
+
+/* PERSONAS */
+.pintro{
+  font-size:16px;color:var(--t2);font-weight:300;line-height:1.75;
+  max-width:680px;margin-bottom:32px;
+}
+.pintro strong{color:var(--t1);font-weight:500;}
+.ptabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px;}
+@media(max-width:580px){.ptabs{grid-template-columns:1fr;}}
+.ptab{
+  background:var(--bg2);border:1px solid var(--bdr);
+  border-radius:16px;padding:20px;cursor:pointer;
+  transition:all 0.2s;user-select:none;
+}
+.ptab:hover{border-color:var(--bmd);}
+.ptab.on{border-color:var(--relay);background:var(--rdim);box-shadow:0 0 0 1px var(--relay);}
+.pt-icon{font-size:22px;display:block;margin-bottom:10px;}
+.pt-name{
+  font-family:'Syne',sans-serif;font-size:14px;font-weight:700;
+  color:var(--t1);margin-bottom:5px;letter-spacing:-0.01em;
+}
+.pt-desc{font-size:13px;color:var(--t2);line-height:1.55;font-weight:300;}
+.p-output{
+  background:var(--bg2);border:1px solid var(--bdr);
+  border-radius:20px;padding:28px 30px;display:none;
+}
+.p-output.on{display:block;}
+.p-otag{
+  font-family:'DM Mono',monospace;font-size:10px;
+  color:var(--rt);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:14px;
+}
+.p-ohed{
+  font-family:'Syne',sans-serif;font-size:clamp(19px,2.5vw,27px);
+  font-weight:700;color:var(--t1);line-height:1.15;
+  letter-spacing:-0.025em;margin-bottom:12px;
+}
+.p-obody{font-size:15px;color:var(--t2);line-height:1.78;font-weight:300;}
+.p-obody strong{color:var(--t1);font-weight:500;}
+.p-prompt{
+  background:var(--bg3);border:1px solid var(--bdr);border-radius:16px;
+  padding:20px 24px;text-align:center;
+  font-size:14px;color:var(--t3);font-style:italic;
+}
+.icpwrap{background:var(--bg2);border:1px solid var(--bdr);border-radius:20px;overflow:hidden;margin-top:14px;}
+.icph{padding:18px 24px;background:var(--bg3);border-bottom:1px solid var(--bdr);}
+.icph h4{
+  font-family:'Syne',sans-serif;font-size:16px;font-weight:700;
+  color:var(--t1);margin-bottom:3px;letter-spacing:-0.01em;
+}
+.icph p{font-size:13px;color:var(--t3);}
+.icpscroll{overflow-x:auto;}
+table.icp{width:100%;border-collapse:collapse;font-size:14px;min-width:600px;}
+table.icp thead th{
+  text-align:left;padding:12px 18px;
+  font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.1em;
+  text-transform:uppercase;color:var(--t3);
+  background:var(--bg3);border-bottom:1px solid var(--bdr);
+}
+table.icp tbody td{
+  padding:14px 18px;border-bottom:1px solid var(--bdr);
+  color:var(--t2);font-weight:300;vertical-align:top;line-height:1.62;
+}
+table.icp tbody tr:last-child td{border-bottom:none;}
+table.icp tbody td:first-child{color:var(--t1);font-weight:500;}
+table.icp tbody tr:hover td{background:var(--bg3);}
+
+/* COPY */
+.cipintro{
+  font-size:16px;color:var(--t2);font-weight:300;line-height:1.75;
+  max-width:680px;margin-bottom:32px;
+}
+.cipintro strong{color:var(--t1);font-weight:500;}
+.cex{background:var(--bg2);border:1px solid var(--bdr);border-radius:20px;overflow:hidden;margin-bottom:14px;}
+.cex-top{
+  padding:16px 24px;background:var(--bg3);border-bottom:1px solid var(--bdr);
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;
+}
+.cex-ch{font-family:'DM Mono',monospace;font-size:11px;color:var(--t3);text-transform:uppercase;letter-spacing:0.1em;}
+.cbadge{
+  font-family:'DM Mono',monospace;font-size:10px;
+  padding:3px 10px;border-radius:100px;letter-spacing:0.06em;
+}
+.cbadge.paid{background:var(--rdim);color:var(--rt);border:1px solid rgba(26,86,255,0.2);}
+.cbadge.email{background:var(--adim);color:var(--at);border:1px solid rgba(240,165,0,0.2);}
+.cbadge.inapp{background:var(--gdim);color:var(--gt);border:1px solid rgba(45,189,110,0.2);}
+.cex-body{padding:26px 28px;}
+.ched{
+  font-family:'Syne',sans-serif;font-size:clamp(18px,2.5vw,24px);
+  font-weight:700;color:var(--t1);line-height:1.2;
+  letter-spacing:-0.02em;margin-bottom:12px;
+}
+.ctxt{font-size:15px;color:var(--t2);line-height:1.78;font-weight:300;margin-bottom:16px;}
+.cwhy{
+  font-size:13px;color:var(--t3);font-style:italic;
+  line-height:1.65;padding-top:14px;border-top:1px solid var(--bdr);
+}
+.cwhy strong{color:var(--t2);font-style:normal;}
+
+/* WORK CARDS */
+.wgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px;}
+@media(max-width:720px){.wgrid{grid-template-columns:1fr 1fr;}}
+@media(max-width:480px){.wgrid{grid-template-columns:1fr;}}
+.wcard{
+  background:var(--bg2);border:1px solid var(--bdr);
+  border-radius:16px;padding:22px;
+  text-decoration:none;display:flex;flex-direction:column;
+  transition:border-color 0.2s,transform 0.2s;
+}
+.wcard:hover{border-color:rgba(26,86,255,0.4);transform:translateY(-3px);}
+.wcard-tag{font-family:'DM Mono',monospace;font-size:10px;color:var(--t3);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:10px;}
+.wcard h4{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;letter-spacing:-0.01em;color:var(--t1);margin-bottom:7px;line-height:1.25;}
+.wcard p{font-size:13px;color:var(--t2);line-height:1.65;font-weight:300;flex:1;}
+.warr{display:block;font-size:16px;color:var(--t3);margin-top:14px;transition:color 0.2s,transform 0.2s;}
+.wcard:hover .warr{color:var(--relay);transform:translateX(4px);}
+
+/* SIGNATURE */
+.sig{
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:20px;padding:60px 0 80px;
+}
+.sig-name{
+  font-family:'Syne',sans-serif;font-size:clamp(24px,3vw,32px);
+  font-weight:800;letter-spacing:-0.025em;color:var(--t1);margin-bottom:10px;
+}
+.sig-name span{color:var(--relay);}
+.sig-det{font-size:14px;color:var(--t2);line-height:1.9;}
+.sig-det a{color:var(--t2);text-decoration:none;transition:color 0.15s;}
+.sig-det a:hover{color:var(--rt);}
+.sig-btns{display:flex;gap:10px;flex-wrap:wrap;}
+.sbtn{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:14px;font-weight:500;padding:13px 24px;
+  border-radius:8px;text-decoration:none;transition:all 0.18s;
+}
+.sbtn.pri{background:var(--relay);color:#fff;border:1px solid var(--relay);}
+.sbtn.pri:hover{opacity:0.88;transform:translateY(-1px);}
+.sbtn.ghost{background:transparent;color:var(--t2);border:1px solid var(--bmd);}
+.sbtn.ghost:hover{border-color:var(--relay);color:var(--rt);}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity 0.5s ease,transform 0.5s ease;}
+.reveal.in{opacity:1;transform:none;}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  section{padding:56px 0;}
+  .cover{padding:72px 5vw 56px;}
+  .c-footer{flex-direction:column;align-items:flex-start;}
+  .c-toc{align-items:flex-start;}
+  .toc-link{padding-right:0;padding-left:14px;border-right:none;border-left:2px solid var(--relay);}
+  .gbody{grid-template-columns:1fr;}
+  .gcell{border-right:none;}
+  .sig{flex-direction:column;align-items:flex-start;padding:48px 0 64px;}
+}
+@media(max-width:480px){
+  .tlrow{grid-template-columns:72px 1fr;}
+  .krow{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-i">
+    <div class="nav-logo">Bhanu Kumar<span class="x">x</span>Relay</div>
+    <div class="nav-links">
+      <a href="#audit"  class="np">Audit</a>
+      <a href="#gtm"    class="np">GTM Brief</a>
+      <a href="#owners" class="np">Owner Map</a>
+      <a href="#copy"   class="np">Copy</a>
+      <a href="#work"   class="np">Other Work</a>
+      <a href="mailto:bhanukumar0902@gmail.com" class="np cta">Say hello</a>
+    </div>
+  </div>
+</nav>
+
+<!-- COVER -->
+<div class="cover reveal">
+  <span class="c-label">Proof of Work &mdash; Relay Financial</span>
+  <h1 class="c-title">
+    Small business<br>
+    owners don&rsquo;t have a<br>
+    <span class="ghost">money</span> <span class="blue">problem.</span>
+  </h1>
+  <p class="c-sub">
+    They have a <strong>clarity problem.</strong> One account where payroll, taxes, rent, and actual profit all pile into the same number, and nobody told them it did not have to be that way. Relay fixes that. This page is about making sure the right owner knows it.
+  </p>
+  <div class="c-tag">THE BRIEF. THE WORK. THE THINKING.</div>
+  <div class="c-footer">
+    <div class="c-info">
+      <strong>Bhanu Kumar</strong>
+      bhanukumar0902@gmail.com &nbsp;&middot;&nbsp; linkedin.com/in/bhanuexcalibur<br>
+      Fintech PMM &middot; B2B SaaS &middot; Web3 Growth &middot; April 2026
+    </div>
+    <div class="c-toc">
+      <a class="toc-link" href="#audit">01 &ndash; Messaging Audit</a>
+      <a class="toc-link" href="#gtm">02 &ndash; GTM Brief</a>
+      <a class="toc-link" href="#owners">03 &ndash; Owner Map</a>
+      <a class="toc-link" href="#copy">04 &ndash; Copy Samples</a>
+      <a class="toc-link" href="#work">05 &ndash; Other Work</a>
+    </div>
+  </div>
+</div>
+
+<!-- 01 AUDIT -->
+<section id="audit">
+  <div class="wrap">
+    <div class="sec-ey reveal">
+      <span class="sec-num">Part 01</span>
+      <span class="sec-nm">Messaging Audit</span>
+    </div>
+    <div class="ashell reveal">
+      <div class="ahdr">
+        <div>
+          <h3>Where current copy leaves money on the table</h3>
+          <p>Observed Relay messaging vs. what I would ship instead, per owner type</p>
+        </div>
+        <div class="tabrow">
+          <button class="tbtn on" onclick="swTab('anxious',this)">Anxious Owner</button>
+          <button class="tbtn"    onclick="swTab('scaling',this)">Scaling Owner</button>
+          <button class="tbtn"    onclick="swTab('switcher',this)">The Switcher</button>
+        </div>
+      </div>
+      <div class="abody">
+
+        <div class="apanel on" id="ap-anxious">
+          <div class="cgrid">
+            <div class="mbox before">
+              <div class="mbox-lbl">&#10005; Current framing</div>
+              <p>Relay gives you <strong>clarity, confidence, and control</strong> over every dollar you earn so you can turn hard work into lasting success.</p>
+            </div>
+            <div class="mbox after">
+              <div class="mbox-lbl">&#10003; Rewrite for the anxious owner</div>
+              <p><em>Will Friday payroll actually clear?</em> That question should not exist for a business doing real revenue. With Relay, <strong>payroll lives in its own account, separate from everything else.</strong> You can see the number. It is not a gut feeling anymore.</p>
+            </div>
+          </div>
+          <div class="insight">
+            <strong>The shift:</strong> "Clarity, confidence, control" is aspirational brand language. The anxious owner does not feel a gap in the abstract. They feel it on a Thursday night when payroll goes out Friday. Leading with that specific scenario makes the owner think "that is exactly me" before you have even said what the product does. The feature becomes proof, not pitch.
+          </div>
+        </div>
+
+        <div class="apanel" id="ap-scaling">
+          <div class="cgrid">
+            <div class="mbox before">
+              <div class="mbox-lbl">&#10005; Current framing</div>
+              <p>Manage your business finances <strong>in one place</strong> with smart money management tools built for small businesses.</p>
+            </div>
+            <div class="mbox after">
+              <div class="mbox-lbl">&#10003; Rewrite for the scaling owner</div>
+              <p>Revenue is up. But if you cannot look at your balance and know, in two seconds, whether last month was actually profitable or just busy, <strong>you are flying blind at the exact moment you can least afford to.</strong> Relay shows you the real number, broken out by purpose.</p>
+            </div>
+          </div>
+          <div class="insight">
+            <strong>The shift:</strong> "In one place" is a feature, not a benefit. Owners at the $500K+ stage have already outgrown one account, whether they know it or not. The rewrite plants the seed that their current setup is a risk, then shows Relay as the fix. "Flying blind at the exact moment you can least afford to" does a lot of work in one line.
+          </div>
+        </div>
+
+        <div class="apanel" id="ap-switcher">
+          <div class="cgrid">
+            <div class="mbox before">
+              <div class="mbox-lbl">&#10005; Current framing</div>
+              <p>No monthly fees. <strong>Free business checking</strong> with up to 20 individual accounts and no minimum balance required.</p>
+            </div>
+            <div class="mbox after">
+              <div class="mbox-lbl">&#10003; Rewrite for the switcher</div>
+              <p>Your current bank charges $15 a month to move your own money around, and gives you one account where everything piles up. Relay is free, and instead of one blob, you get <strong>20 accounts you can actually name:</strong> Taxes, Payroll, Operating. Set up in 10 minutes.</p>
+            </div>
+          </div>
+          <div class="insight">
+            <strong>The shift:</strong> Someone considering a switch already has a trigger, usually cost or friction. Naming $15/month up front makes them instantly calculate their own savings. Then the real differentiator: "Up to 20 individual accounts" is a spec. "20 accounts you can actually name" is a capability. Same fact, completely different register. The 10-minute close removes the last objection before they have to ask.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 GTM BRIEF -->
+<section id="gtm">
+  <div class="wrap">
+    <div class="sec-ey reveal">
+      <span class="sec-num">Part 02</span>
+      <span class="sec-nm">Sample GTM Brief</span>
+    </div>
+    <div class="gshell reveal">
+      <div class="ghdr">
+        <div>
+          <h3>GTM Brief: Profit First Envelopes</h3>
+          <p>How I would take this feature from built to understood</p>
+        </div>
+        <div class="fbadge">Sample deliverable</div>
+      </div>
+      <div class="gbody">
+
+        <div class="gcell">
+          <h4>What we are launching</h4>
+          <p>Automated Profit First account allocation. When revenue lands, Relay routes percentages into named accounts for <strong>taxes, operating costs, owner pay, and profit.</strong> The owner sets the split once. Relay handles it every time money comes in.</p>
+          <p>The Profit First method was designed for exactly this pain point. The book has sold over 500K copies. We are not creating demand here. We are capturing it.</p>
+        </div>
+
+        <div class="gcell">
+          <h4>Who this is for</h4>
+          <p>Existing Relay users who have heard of Profit First but never gotten around to it. Primarily <strong>service businesses and contractors</strong> with irregular monthly revenue and real tax-season dread.</p>
+          <p>Secondary: people currently running Profit First manually across two or three separate banks, paying fees at each one, doing transfers they should not have to do by hand.</p>
+        </div>
+
+        <div class="gcell">
+          <h4>Why this, why now</h4>
+          <p>Profit First Professionals is a formal accountant network with thousands of members. Those accountants actively recommend the method to their clients. <strong>Accountants are already one of Relay&rsquo;s strongest referral channels.</strong> This feature gives them something specific to point at.</p>
+          <p>Q2 also lines up with post-tax-season regret. Owners just wrote a check they did not see coming. They are primed to listen right now.</p>
+        </div>
+
+        <div class="gcell">
+          <h4>Core message</h4>
+          <p><em>Profit First, without the spreadsheet.</em></p>
+          <p>Owners who know the method already want to run it. The only thing stopping them is the manual work. Relay removes that entirely. The comparison is not us vs. competitors. It is <strong>doing this yourself vs. Relay doing it for you.</strong> We win that with no contest.</p>
+        </div>
+
+        <div class="gcell full">
+          <h4>How the launch runs</h4>
+          <div class="tl">
+            <div class="tlrow">
+              <div class="tlwk">Weeks 1&ndash;2</div>
+              <div class="tltxt"><strong>Seed through accountants first.</strong> Brief 8&ndash;10 Profit First Professionals before the public announcement. Give them early access and a one-pager to send clients. Their recommendation carries more trust than any paid ad, and it costs almost nothing to set up.</div>
+            </div>
+            <div class="tlrow">
+              <div class="tlwk">Week 3</div>
+              <div class="tltxt"><strong>Existing users see it first.</strong> In-app notification and email to current Relay users. Framing: "You have been doing this manually. We just automated it." Two-minute in-product setup that maps existing accounts to PF categories so the lift feels tiny.</div>
+            </div>
+            <div class="tlrow">
+              <div class="tlwk">Weeks 4&ndash;5</div>
+              <div class="tltxt"><strong>Content push on two tracks.</strong> One piece for owners who know Profit First (why Relay makes it frictionless). One for owners who do not (what it is and why their accountant keeps mentioning it). Both SEO-targeted at "Profit First bank account" which has real search volume and almost no direct competition.</div>
+            </div>
+            <div class="tlrow">
+              <div class="tlwk">Week 6+</div>
+              <div class="tltxt"><strong>Paid only after organic validates the message.</strong> If content and in-app activation data show the framing is landing, expand paid to retarget visitors who looked at the multi-account page but did not convert. No point spending on paid until we know what message actually works.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="gcell full" style="border-bottom:none;">
+          <h4>How we know it worked</h4>
+          <div class="krow">
+            <div class="kpi">
+              <div class="kpi-l">Primary metric</div>
+              <div class="kpi-v">Activation</div>
+              <div class="kpi-d">% of notified users who set up at least one automated allocation within 14 days of launch</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-l">Secondary metric</div>
+              <div class="kpi-v">Retention</div>
+              <div class="kpi-d">30 / 60 / 90-day retention of users who activated Profit First vs. those who did not</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-l">Referral signal</div>
+              <div class="kpi-v">Accountants</div>
+              <div class="kpi-d">New sign-ups attributed to PFP accountant partners during the 6-week launch window</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 OWNER MAP -->
+<section id="owners">
+  <div class="wrap">
+    <div class="sec-ey reveal">
+      <span class="sec-num">Part 03</span>
+      <span class="sec-nm">Owner Persona Map</span>
+    </div>
+    <p class="pintro reveal">
+      Relay has one product but at least three meaningfully different buyers. The solopreneur mixing personal and business money and feeling guilty about it every April. The owner at $1M revenue who is profitable on paper but cannot tell you by how much. And the operator running multiple streams who needs the full picture without hiring a CFO. <strong>Same feature, three different ways to open the conversation.</strong> Click one.
+    </p>
+
+    <div class="ptabs reveal">
+      <div class="ptab" onclick="swPersona('solo',this)">
+        <span class="pt-icon">&#x1F9D1;&#x200D;&#x1F4BB;</span>
+        <div class="pt-name">The Solopreneur</div>
+        <div class="pt-desc">Freelancer or 1-person shop. Mixing personal and business money. Tax season is a nightmare every single year.</div>
+      </div>
+      <div class="ptab" onclick="swPersona('grower',this)">
+        <span class="pt-icon">&#x1F4C8;</span>
+        <div class="pt-name">The Grower</div>
+        <div class="pt-desc">4&ndash;10 people, $500K&ndash;$2M revenue. Things are working but the money management has not caught up with the business.</div>
+      </div>
+      <div class="ptab" onclick="swPersona('operator',this)">
+        <span class="pt-icon">&#x1F3D7;&#xFE0F;</span>
+        <div class="pt-name">The Operator</div>
+        <div class="pt-desc">Multiple revenue streams or locations. Needs visibility across all of them without opening four bank tabs at 8pm.</div>
+      </div>
+    </div>
+
+    <div class="p-prompt reveal" id="p-prompt">Pick an owner type above to see how the message shifts</div>
+    <div class="p-output reveal" id="p-output">
+      <div class="p-otag"  id="p-tag"></div>
+      <div class="p-ohed"  id="p-hed"></div>
+      <div class="p-obody" id="p-body"></div>
+    </div>
+
+    <div class="icpwrap reveal" style="margin-top:20px;">
+      <div class="icph">
+        <h4>Three owners. Three different blockers. Three different opens.</h4>
+        <p>Same product, completely different reason to care about it.</p>
+      </div>
+      <div class="icpscroll">
+        <table class="icp">
+          <thead>
+            <tr>
+              <th>Owner type</th>
+              <th>Real blocker</th>
+              <th>What actually unlocks them</th>
+              <th>Best channel</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Solopreneur</td>
+              <td>Tax anxiety plus the guilt of mixing personal and business money. Emotional, not just logistical.</td>
+              <td>Show them the cleanup is fast. Do not lecture on best practice. Make the first step tiny and guilt-free.</td>
+              <td>Search at tax season, accountant referrals, Reddit and small business communities</td>
+            </tr>
+            <tr>
+              <td>Grower</td>
+              <td>Revenue is up but they cannot tell if they are profitable because the numbers are all in one place.</td>
+              <td>Make profit visible at a glance. Frame it as a dashboard upgrade, not a behaviour change they have to commit to.</td>
+              <td>LinkedIn, founder podcasts, email nurture via accounting integrations</td>
+            </tr>
+            <tr>
+              <td>Operator</td>
+              <td>Already using too many tools. Sceptical of adding one more thing to the stack.</td>
+              <td>Show it replaces something they already resent. Lead with the QuickBooks sync and the time they get back every week.</td>
+              <td>Word of mouth through accountants, industry forums, direct outreach</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 COPY -->
+<section id="copy">
+  <div class="wrap">
+    <div class="sec-ey reveal">
+      <span class="sec-num">Part 04</span>
+      <span class="sec-nm">Copy Samples</span>
+    </div>
+    <p class="cipintro reveal">
+      Three touchpoints, three moments in the funnel. All grounded in the same core truth: <strong>owners are not bad with money, the structure just has not been there for them.</strong> None of these are templates. They are written for a specific moment in a specific conversation.
+    </p>
+
+    <div class="cex reveal">
+      <div class="cex-top">
+        <span class="cex-ch">Paid social &ndash; prospecting</span>
+        <span class="cbadge paid">Awareness</span>
+      </div>
+      <div class="cex-body">
+        <div class="ched">Your business made money last month. Do you actually know where it went?</div>
+        <div class="ctxt">Most small business owners are not bad with money. They are just running everything through one account where payroll, taxes, subscriptions, and actual profit all look exactly the same. Relay gives you separate accounts for each thing, so the number you see is the number that is actually yours. Free to start. About 10 minutes to set up.</div>
+        <div class="cwhy"><strong>Why it works:</strong> Opens with a question the owner cannot immediately say yes to, which creates an instant gap. Reframes the problem as structural, not personal, which takes the shame out. Short, no jargon. The call to action is built into the copy rather than bolted on at the end.</div>
+      </div>
+    </div>
+
+    <div class="cex reveal">
+      <div class="cex-top">
+        <span class="cex-ch">Email &ndash; Day 3 activation</span>
+        <span class="cbadge email">Onboarding</span>
+      </div>
+      <div class="cex-body">
+        <div class="ched">The accounts you have not named yet are the ones costing you sleep.</div>
+        <div class="ctxt">You signed up. Good. That is the hardest step, and most people never get there. But if your Relay account is still one pile, it is not doing what it is supposed to do. Try this: rename your main account "Operating." Open a second one called "Taxes." Move 15 to 25 percent of whatever is in there right now. You will feel the difference immediately, not because anything changed in the bank, but because something clicked in your head.</div>
+        <div class="cwhy"><strong>Why it works:</strong> Meets them exactly where they are: signed up but inactive. Acknowledges the effort it took to sign up so they feel seen rather than nagged. The specific small action is concrete enough that there is no friction about where to start. The payoff at the end is psychological, not financial, which is more honest and more compelling.</div>
+      </div>
+    </div>
+
+    <div class="cex reveal">
+      <div class="cex-top">
+        <span class="cex-ch">In-product &ndash; empty state, first account</span>
+        <span class="cbadge inapp">In-product</span>
+      </div>
+      <div class="cex-body">
+        <div class="ched">What is this account actually for?</div>
+        <div class="ctxt">Name it something real: Taxes, Payroll, Q3 Savings, Owner Pay. Relay accounts work best when they map to how you already think about your money, not some accounting category you will forget by Thursday. You can rename it any time. Most people rename it once and then never touch it again.</div>
+        <div class="cwhy"><strong>Why it works:</strong> Most empty states say "Add a new account" and stop there. This maintains product voice, removes the anxiety about naming it wrong (a real hesitation people have), and adds a dry line that makes it feel like a human wrote it. The last sentence is social proof embedded in the copy, not in a testimonial box.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 OTHER WORK -->
+<section id="work" style="border-bottom:none;">
+  <div class="wrap">
+    <div class="sec-ey reveal">
+      <span class="sec-num">Part 05</span>
+      <span class="sec-nm">Other Relevant Work</span>
+    </div>
+    <div class="wgrid reveal">
+      <a href="https://bhanuexcalibur.github.io/RevPoints_Audit/" class="wcard" target="_blank" rel="noopener">
+        <div class="wcard-tag">Growth audit / Loyalty</div>
+        <h4>Revolut RevPoints &ndash; Growth Audit</h4>
+        <p>Full audit of RevPoints&rsquo; 53M dormant user gap, interactive activation calculator, competitive table, and a 30-60-90 day plan. Closest in structure to a feature launch brief for Relay.</p>
+        <span class="warr">&rarr;</span>
+      </a>
+      <a href="https://bhanuexcalibur.github.io/Revolut-Used-Gone-Campaign/" class="wcard" target="_blank" rel="noopener">
+        <div class="wcard-tag">Campaign / Creative strategy</div>
+        <h4>Revolut &ndash; Already Gone Campaign</h4>
+        <p>Full creative platform for Revolut&rsquo;s virtual single-use cards. Positioning, moodboard, in-product moment, and a breach-reactive OOH activation. Shows how I think from insight to execution.</p>
+        <span class="warr">&rarr;</span>
+      </a>
+      <a href="https://bhanuexcalibur.github.io/Altitude_LandingPage/" class="wcard" target="_blank" rel="noopener">
+        <div class="wcard-tag">PLG landing page / Fintech</div>
+        <h4>Altitude &ndash; Stablecoin Business Account</h4>
+        <p>Repositioned landing page for a stablecoin-native business account targeting global founders. Adjacent to Relay: making financial infrastructure legible to owners who did not grow up speaking finance.</p>
+        <span class="warr">&rarr;</span>
+      </a>
+      <a href="https://bhanuexcalibur.github.io/Boundless-PoW/" class="wcard" target="_blank" rel="noopener">
+        <div class="wcard-tag">B2B messaging / Compliance infra</div>
+        <h4>Boundless &ndash; Messaging Audit</h4>
+        <p>Three-buyer messaging rewrite for a compliance infrastructure product. Audience segmentation and translating the same product into different emotional registers for risk officers, CTOs, and exchange partners.</p>
+        <span class="warr">&rarr;</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- SIGNATURE -->
+<div class="wrap">
+  <div class="sig reveal">
+    <div>
+      <div class="sig-name">Bhanu <span>Kumar</span></div>
+      <div class="sig-det">
+        <a href="mailto:bhanukumar0902@gmail.com">bhanukumar0902@gmail.com</a><br>
+        <a href="https://linkedin.com/in/bhanuexcalibur" target="_blank" rel="noopener">linkedin.com/in/bhanuexcalibur</a> &nbsp;&middot;&nbsp;
+        <a href="https://x.com/excaliburbhanu" target="_blank" rel="noopener">@excaliburbhanu</a>
+      </div>
+    </div>
+    <div class="sig-btns">
+      <a class="sbtn pri" href="mailto:bhanukumar0902@gmail.com">
+        Get in touch
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2.5 6.5h8M7.5 3.5l3 3-3 3" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a class="sbtn ghost" href="https://drive.google.com/file/d/1PGClffPeMrSUnI7huocx_AOUSxPNwSmq/view" target="_blank" rel="noopener">Full resume &rarr;</a>
+    </div>
+  </div>
+</div>
+
+<script>
+function swTab(id, btn) {
+  document.querySelectorAll('.apanel').forEach(function(p){ p.classList.remove('on'); });
+  document.querySelectorAll('.tbtn').forEach(function(b){ b.classList.remove('on'); });
+  document.getElementById('ap-' + id).classList.add('on');
+  btn.classList.add('on');
+}
+
+var personas = {
+  solo: {
+    tag:  "Message for: The Solopreneur",
+    hed:  "Tax season should not be a guessing game. Relay makes it a number.",
+    body: "When everything runs through one account, you genuinely do not know what is yours until your accountant tells you what you owe. Relay gives you a separate tax account and moves a percentage there automatically every time revenue comes in. When April arrives, the money is already sitting there. That is not a feature. That is one fewer thing keeping you up on a Sunday night."
+  },
+  grower: {
+    tag:  "Message for: The Grower",
+    hed:  "You are making real money now. You deserve to actually see it.",
+    body: "Revenue is up. But if you cannot tell, at a glance, whether last month was profitable or just busy, that is a problem worth fixing. Relay separates your operating costs, payroll, and actual profit into their own accounts so the growth is visible in real time, not buried in a reconciliation you do once a quarter when it is already too late to change anything."
+  },
+  operator: {
+    tag:  "Message for: The Operator",
+    hed:  "One place. Every stream. No more opening four tabs to get a single number.",
+    body: "You are running a real operation. Multiple revenue lines, maybe multiple locations. The last thing you need is another tool to manage. Relay replaces the patchwork: one place for every account, QuickBooks sync that actually works, and the full picture available without having to call anyone first. The 30 minutes you spend on setup is the last time you will think about it."
+  }
+};
+
+function swPersona(type, card) {
+  document.querySelectorAll('.ptab').forEach(function(c){ c.classList.remove('on'); });
+  card.classList.add('on');
+  var d = personas[type];
+  document.getElementById('p-tag').textContent  = d.tag;
+  document.getElementById('p-hed').textContent  = d.hed;
+  document.getElementById('p-body').textContent = d.body;
+  document.getElementById('p-prompt').style.display = 'none';
+  var out = document.getElementById('p-output');
+  out.classList.add('on');
+  out.style.opacity = '0';
+  out.style.transform = 'translateY(8px)';
+  out.style.transition = 'opacity 0.28s ease, transform 0.28s ease';
+  requestAnimationFrame(function(){
+    requestAnimationFrame(function(){
+      out.style.opacity = '1';
+      out.style.transform = 'translateY(0)';
+    });
+  });
+}
+
+// Scroll reveal
+var revEls = document.querySelectorAll('.reveal');
+
+function checkReveal() {
+  revEls.forEach(function(el){
+    var rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight - 20) {
+      el.classList.add('in');
+    }
+  });
+}
+
+if ('IntersectionObserver' in window) {
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.05, rootMargin: '0px 0px -10px 0px' });
+  revEls.forEach(function(el){ obs.observe(el); });
+} else {
+  revEls.forEach(function(el){ el.classList.add('in'); });
+}
+
+window.addEventListener('load', checkReveal);
+setTimeout(checkReveal, 200);
+setTimeout(checkReveal, 600);
+</script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
